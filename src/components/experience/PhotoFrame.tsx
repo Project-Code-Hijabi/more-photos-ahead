@@ -1,0 +1,60 @@
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useRef } from "react";
+
+import type { Photo } from "@/content/media";
+import { cn } from "@/lib/utils";
+
+import { useOpenPhoto } from "./GalleryContext";
+
+/** A photograph in the journey. Opens the full-screen viewer when selected. */
+export function PhotoFrame({
+  photo,
+  className,
+  caption,
+  ratio,
+  position = "center",
+  parallax = false,
+}: {
+  photo: Photo;
+  className?: string;
+  caption?: string;
+  /** Crop to this aspect ratio, e.g. "4 / 5". Defaults to the photograph's own shape. */
+  ratio?: string;
+  position?: string;
+  parallax?: boolean;
+}) {
+  const openPhoto = useOpenPhoto();
+  const ref = useRef<HTMLButtonElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["-5%", "5%"]);
+  const moving = parallax && !reduced;
+
+  return (
+    <figure className={cn("min-w-0", className)}>
+      <button
+        ref={ref}
+        type="button"
+        onClick={() => openPhoto(photo.id)}
+        aria-label={`View photograph full screen: ${photo.alt}`}
+        className="group focus-ring relative block w-full cursor-zoom-in overflow-hidden bg-card"
+        style={{ aspectRatio: ratio ?? `${photo.width} / ${photo.height}` }}
+      >
+        <motion.img
+          src={photo.src}
+          alt={photo.alt}
+          width={photo.width}
+          height={photo.height}
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+          style={moving ? { y, scale: 1.12, objectPosition: position } : { objectPosition: position }}
+          className="h-full w-full object-cover transition-[filter] duration-700 group-hover:brightness-110"
+        />
+      </button>
+      {caption ? (
+        <figcaption className="label-mono mt-4 text-muted-foreground">{caption}</figcaption>
+      ) : null}
+    </figure>
+  );
+}
