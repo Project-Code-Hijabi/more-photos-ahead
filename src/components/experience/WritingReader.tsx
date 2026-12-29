@@ -99,7 +99,7 @@ export function WritingReader({
                   className={
                     work.form === "prose"
                       ? "mt-12 space-y-8 font-display text-[1.4375rem] leading-[1.6] md:text-[1.625rem]"
-                      : "mt-12 space-y-5 font-display text-[1.4375rem] leading-[1.45] md:text-[1.625rem]"
+                      : "mt-12 space-y-4 font-display text-[1.375rem] leading-[1.4] md:text-[1.625rem] [&>p]:pl-7 [&>p]:-indent-7"
                   }
                 >
                   {work.lines.map((line, i) => (
