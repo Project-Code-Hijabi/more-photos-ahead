@@ -29,29 +29,30 @@ export function Reveal({
 }
 
 export function ChapterHeading({
-  number,
-  label,
   title,
+  align = "left",
   children,
 }: {
-  number: string;
-  label: string;
   title: string;
+  align?: "left" | "center";
   children?: ReactNode;
 }) {
+  const centered = align === "center";
   return (
-    <header className="mx-auto max-w-5xl px-6 md:px-10">
+    <header className={cn("mx-auto max-w-5xl px-6 md:px-10", centered && "text-center")}>
       <Reveal>
-        <p className="label-mono text-bronze">
-          Chapter {number} <span aria-hidden="true">—</span> {label}
-        </p>
-        <h2 className="mt-6 text-[clamp(2.25rem,8.5vw,5rem)] leading-[0.98] font-medium tracking-[-0.03em] text-balance uppercase">
+        <h2 className="font-display text-[clamp(2.5rem,9vw,5.25rem)] leading-[0.98] font-normal tracking-[-0.015em] text-balance text-foreground">
           {title}
         </h2>
       </Reveal>
       {children ? (
         <Reveal delay={0.15}>
-          <div className="mt-8 max-w-2xl font-display text-[clamp(1.5rem,4.6vw,2.25rem)] leading-[1.25] text-foreground/90 italic">
+          <div
+            className={cn(
+              "mt-6 max-w-2xl text-[1.0625rem] leading-[1.75] text-foreground/80 md:text-[1.1875rem]",
+              centered && "mx-auto",
+            )}
+          >
             {children}
           </div>
         </Reveal>

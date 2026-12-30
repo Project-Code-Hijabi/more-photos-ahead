@@ -51,12 +51,12 @@ export function WritingReader({
         >
           <div className="sticky top-0 z-10 bg-void/90 backdrop-blur-md">
             <div className="grid h-14 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 md:px-10">
-              <Dialog.Close className="label-mono focus-ring inline-flex h-11 min-w-0 items-center gap-3 justify-self-start text-foreground transition-colors hover:text-bronze">
+              <Dialog.Close className="ui-label focus-ring inline-flex h-11 min-w-0 items-center gap-2.5 justify-self-start text-foreground transition-colors hover:text-bronze">
                 <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
                 <span className="truncate">Back to collection</span>
               </Dialog.Close>
-              <p className="label-mono shrink-0 text-muted-foreground" aria-live="polite">
-                {work ? `Work ${work.number} / 08` : ""}
+              <p className="ui-label shrink-0 text-muted-foreground" aria-live="polite">
+                {work ? `${work.number} of 08` : ""}
               </p>
             </div>
             <div
@@ -84,7 +84,7 @@ export function WritingReader({
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               >
-                <p className="label-mono text-bronze">Inked Soul</p>
+                <p className="font-display text-xl text-bronze italic">Inked Soul</p>
                 <Dialog.Title className="mt-6 text-[clamp(1.875rem,7vw,3.25rem)] leading-[1.02] font-medium tracking-[-0.03em] text-balance">
                   {work.title}
                 </Dialog.Title>
@@ -107,8 +107,8 @@ export function WritingReader({
                   ))}
                 </div>
 
-                <p className="label-mono mt-16 text-muted-foreground">
-                  <span aria-hidden="true">— </span>Inked Soul
+                <p className="mt-16 font-display text-xl text-bronze italic">
+                  Inked Soul
                 </p>
               </motion.article>
             ) : null}
@@ -125,7 +125,7 @@ export function WritingReader({
                   className={`${pagerClass} items-start text-left`}
                   onClick={() => onChange(index - 1)}
                 >
-                  <span className="label-mono inline-flex items-center gap-2 text-bronze">
+                  <span className="ui-label inline-flex items-center gap-2 text-bronze">
                     <ArrowLeft className="size-3.5" aria-hidden="true" /> Previous
                   </span>
                   <span className="text-sm leading-snug">{previous.title}</span>
@@ -139,7 +139,7 @@ export function WritingReader({
                   className={`${pagerClass} items-end text-right`}
                   onClick={() => onChange(index + 1)}
                 >
-                  <span className="label-mono inline-flex items-center gap-2 text-bronze">
+                  <span className="ui-label inline-flex items-center gap-2 text-bronze">
                     Next <ArrowRight className="size-3.5" aria-hidden="true" />
                   </span>
                   <span className="text-sm leading-snug">{next.title}</span>

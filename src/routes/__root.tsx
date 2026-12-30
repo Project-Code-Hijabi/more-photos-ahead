@@ -81,11 +81,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Ayanda Muhammadul Awwal Ayinla — A Life in Motion" },
-      { name: "description", content: "A cinematic birthday experience for Ayanda Muhammadul Awwal Ayinla, created by Asma Abisade." },
+      { title: "Ayanda Muhammadul Awwal Ayinla, A Life in Motion" },
+      { name: "description", content: "A birthday keepsake for Ayanda Muhammadul Awwal Ayinla, made with love by Asma Abisade." },
       { name: "author", content: "Asma Abisade" },
-      { property: "og:title", content: "Ayanda Muhammadul Awwal Ayinla — A Life in Motion" },
-      { property: "og:description", content: "A cinematic birthday experience for Ayanda Muhammadul Awwal Ayinla, created by Asma Abisade." },
+      { property: "og:title", content: "Ayanda Muhammadul Awwal Ayinla, A Life in Motion" },
+      { property: "og:description", content: "A birthday keepsake for Ayanda Muhammadul Awwal Ayinla, made with love by Asma Abisade." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -94,7 +94,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600&display=swap",
       },
       {
         rel: "stylesheet",

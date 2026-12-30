@@ -37,38 +37,44 @@ function Chapter({
 /** Chapter two: the person, before anything else. */
 export function ThePerson() {
   return (
-    <Chapter id="the-person" label="Chapter 02 — The Person" className="pt-28 md:pt-44">
-      <ChapterHeading number="02" label="A Life in Motion" title="The Person">
-        “Before the words, before the ideas, before everything he is becoming, there is the
-        person.”
-      </ChapterHeading>
-
-      <div className="mx-auto mt-16 max-w-6xl md:mt-28 md:px-10">
-        <Reveal>
-          <PhotoFrame
-            photo={photos.purplePortrait}
-            ratio="4 / 5"
-            position="center 25%"
-            parallax
-            className="md:mx-auto md:max-w-3xl"
-          />
-        </Reveal>
-
-        <div className="mt-10 grid grid-cols-12 items-start gap-4 px-6 md:mt-20 md:gap-10 md:px-0">
-          <Reveal className="col-span-7 md:col-span-6 md:col-start-2">
-            <PhotoFrame photo={photos.gownMonochrome} />
-          </Reveal>
-          <Reveal className="col-span-5 mt-20 md:col-span-4 md:mt-40" delay={0.15}>
-            <PhotoFrame photo={photos.studioPortrait} />
+    <Chapter id="the-person" label="The Person" className="pt-12 md:pt-12">
+      <div className="relative w-full">
+        <PhotoFrame
+          photo={photos.purplePortrait}
+          position="center 22%"
+          parallax
+          frameClassName="h-[88svh] min-h-[540px] max-h-[960px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-background via-background/70 to-transparent"
+        />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto max-w-5xl px-6 pb-10 md:px-10 md:pb-16">
+          <Reveal>
+            <h2 className="text-[clamp(1.75rem,6.5vw,3.75rem)] leading-[1.02] font-medium tracking-[-0.03em] text-foreground">
+              {FULL_NAME}
+            </h2>
+            <p className="mt-5 max-w-2xl font-display text-[clamp(1.375rem,4.5vw,2rem)] leading-[1.32] text-foreground/90 italic">
+              Before the writing, the ideas, and everything you are still growing into, there is
+              simply you, and having you in my life is something I never take for granted.
+            </p>
           </Reveal>
         </div>
+      </div>
 
-        <Reveal className="mt-16 px-6 md:mt-24 md:px-0">
-          <p className="label-mono text-muted-foreground">The name</p>
-          <p className="mt-4 max-w-3xl text-[clamp(1.5rem,6vw,3rem)] leading-[1.05] font-medium tracking-[-0.03em]">
-            {FULL_NAME}
-          </p>
-        </Reveal>
+      <div className="mx-auto mt-16 max-w-6xl px-6 md:mt-28 md:px-10">
+        <div className="grid grid-cols-12 items-start gap-5 md:gap-12">
+          <Reveal className="col-span-12 md:col-span-7">
+            <PhotoFrame photo={photos.gownMonochrome} />
+          </Reveal>
+          <Reveal className="col-span-10 col-start-3 md:col-span-5 md:col-start-8 md:mt-28" delay={0.15}>
+            <PhotoFrame photo={photos.studioPortrait} />
+            <p className="mt-6 font-display text-xl leading-[1.45] text-foreground/80 italic md:text-2xl">
+              You carry a quiet kind of warmth and grace that stays with people long after you
+              leave a room.
+            </p>
+          </Reveal>
+        </div>
       </div>
     </Chapter>
   );
@@ -77,60 +83,71 @@ export function ThePerson() {
 /** Chapter three: memories revisited, never laid out as an album. */
 export function TheMoments() {
   return (
-    <Chapter id="the-moments" label="Chapter 03 — The Moments" className="bg-void">
-      <ChapterHeading number="03" label="Asma & Ayanda" title="The Moments">
-        Some moments were planned. Most were simply kept.
-      </ChapterHeading>
-
-      <Reveal className="mt-16 md:mt-28">
+    <Chapter id="the-moments" label="Our Moments" className="bg-void pt-0 md:pt-0">
+      <div className="relative w-full">
         <PhotoFrame
           photo={photos.togetherEvening}
           parallax
-          className="mx-auto max-w-[110rem]"
-          ratio="1280 / 914"
+          position="center 30%"
+          frameClassName="h-[80svh] min-h-[460px] max-h-[900px]"
         />
-      </Reveal>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-void via-void/70 to-transparent"
+        />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto max-w-5xl px-6 pb-10 md:px-10 md:pb-16">
+          <Reveal>
+            <h2 className="font-display text-[clamp(2.5rem,9vw,5.25rem)] leading-[0.98] text-foreground">
+              Our Moments
+            </h2>
+            <p className="mt-4 max-w-2xl text-[1.0625rem] leading-[1.7] text-foreground/85 md:text-[1.1875rem]">
+              The days we got to laugh together, stand side by side, and hold on to small memories
+              that still make me smile every time I look back at them.
+            </p>
+          </Reveal>
+        </div>
+      </div>
 
-      <div className="mx-auto mt-10 grid max-w-6xl grid-cols-12 items-start gap-x-4 gap-y-12 px-6 md:mt-24 md:gap-x-10 md:px-10">
-        <Reveal className="col-span-8 md:col-span-4 md:col-start-2">
+      <div className="mx-auto mt-16 grid max-w-6xl grid-cols-12 items-center gap-x-5 gap-y-14 px-6 md:mt-28 md:gap-x-12 md:px-10">
+        <Reveal className="col-span-12 md:col-span-5 md:col-start-1">
           <CinematicVideoPlayer video={videos.togetherIndoors} />
         </Reveal>
-        <Reveal
-          className="col-span-10 col-start-3 md:col-span-5 md:col-start-7 md:mt-32"
-          delay={0.1}
-        >
+        <Reveal className="col-span-12 md:col-span-6 md:col-start-7 md:mt-20" delay={0.1}>
           <PhotoFrame photo={photos.togetherCelebration} />
         </Reveal>
       </div>
 
-      <Reveal className="mt-20 md:mt-36">
+      <div className="mt-20 w-full md:mt-36">
         <PhotoFrame
           photo={photos.seatedAlone}
           parallax
-          className="mx-auto max-w-[110rem]"
+          frameClassName="h-[72svh] min-h-[380px] max-h-[820px]"
         />
-      </Reveal>
+      </div>
 
-      <div className="mx-auto mt-10 grid max-w-6xl grid-cols-12 items-end gap-x-4 gap-y-12 px-6 md:mt-24 md:gap-x-10 md:px-10">
-        <Reveal className="col-span-7 md:col-span-5">
+      <div className="mx-auto mt-16 grid max-w-6xl grid-cols-12 items-center gap-x-5 gap-y-14 px-6 md:mt-28 md:gap-x-12 md:px-10">
+        <Reveal className="col-span-12 md:col-span-6">
           <PhotoFrame photo={photos.inTheAudience} />
         </Reveal>
-        <Reveal className="col-span-5 md:col-span-3 md:col-start-8" delay={0.1}>
+        <Reveal className="col-span-12 md:col-span-5 md:col-start-8" delay={0.1}>
           <CinematicVideoPlayer video={videos.togetherOutdoors} />
         </Reveal>
-        <Reveal className="col-span-12 md:col-span-8 md:col-start-3">
+      </div>
+
+      <div className="mt-20 w-full md:mt-32">
+        <Reveal className="mx-auto max-w-6xl md:px-10">
           <PhotoFrame photo={photos.seatedAloneWide} />
         </Reveal>
       </div>
 
-      <div className="mx-auto mt-20 grid max-w-6xl grid-cols-12 items-center gap-x-4 gap-y-8 px-6 md:mt-36 md:gap-x-10 md:px-10">
-        <Reveal className="col-span-9 md:col-span-4 md:col-start-3">
+      <div className="mx-auto mt-20 grid max-w-6xl grid-cols-12 items-center gap-x-5 gap-y-10 px-6 md:mt-36 md:gap-x-12 md:px-10">
+        <Reveal className="col-span-12 md:col-span-5 md:col-start-2">
           <CinematicVideoPlayer video={videos.candidEvent} />
         </Reveal>
-        <Reveal className="col-span-12 md:col-span-4" delay={0.15}>
-          <p className="label-mono text-bronze">Unnoticed</p>
-          <p className="mt-4 font-display text-[clamp(1.75rem,6vw,2.5rem)] leading-[1.2] italic">
-            “An ordinary moment, captured without an occasion.”
+        <Reveal className="col-span-12 md:col-span-5 md:col-start-8" delay={0.15}>
+          <p className="font-display text-[clamp(1.625rem,5.5vw,2.375rem)] leading-[1.3] text-foreground/90 italic">
+            I recorded this without you knowing, just watching you in your own element and feeling
+            quietly grateful that I get to call you my brother.
           </p>
         </Reveal>
       </div>
@@ -141,24 +158,24 @@ export function TheMoments() {
 /** Chapter four: Inked Soul, the collection and the published work. */
 export function TheMind({ onOpenWork }: { onOpenWork: (index: number) => void }) {
   return (
-    <Chapter id="the-mind" label="Chapter 04 — The Mind">
-      <ChapterHeading number="04" label="The Mind" title="The Mind Behind the Ink">
-        “Some thoughts are too significant to remain unspoken. Others find their way onto a
-        page.”
+    <Chapter id="the-mind" label="Inked Soul" className="warm-glow">
+      <ChapterHeading title="The Mind Behind the Ink">
+        There is so much depth in the way you see the world, and watching you turn your thoughts
+        into words has always amazed me.
       </ChapterHeading>
 
       <div className="mx-auto mt-16 max-w-5xl px-6 md:mt-28 md:px-10">
         <Reveal>
-          <p className="label-mono text-muted-foreground">Written as</p>
-          <p className="mt-3 font-display text-[clamp(3.5rem,19vw,10rem)] leading-[0.9] italic">
+          <p className="font-display text-xl text-bronze italic md:text-2xl">Written as</p>
+          <p className="mt-2 font-display text-[clamp(3.5rem,18vw,9.5rem)] leading-[0.92] italic">
             Inked Soul
           </p>
         </Reveal>
 
         <Reveal className="mt-16 md:mt-24">
           <div className="flex items-baseline justify-between border-b border-border pb-4">
-            <h3 className="label-mono text-bronze">The collection</h3>
-            <p className="label-mono text-muted-foreground">08 works</p>
+            <h3 className="font-display text-2xl text-bronze italic">Eight pieces you wrote</h3>
+            <p className="ui-label text-muted-foreground">Tap any title to read</p>
           </div>
         </Reveal>
         <ol>
@@ -171,7 +188,7 @@ export function TheMind({ onOpenWork }: { onOpenWork: (index: number) => void })
                   aria-label={`Read work ${work.number}: ${work.title}`}
                   className="group focus-ring grid w-full grid-cols-[2.5rem_minmax(0,1fr)_auto] items-baseline gap-x-3 py-6 text-left md:grid-cols-[4rem_minmax(0,1fr)_auto] md:py-8"
                 >
-                  <span className="label-mono text-bronze">{work.number}</span>
+                  <span className="font-display text-xl text-bronze italic">{work.number}</span>
                   <span className="min-w-0">
                     <span className="block text-[clamp(1.25rem,5.2vw,2.25rem)] leading-[1.08] font-medium tracking-[-0.02em] text-balance transition-colors duration-500 group-hover:text-bronze">
                       {work.title}
@@ -182,7 +199,7 @@ export function TheMind({ onOpenWork }: { onOpenWork: (index: number) => void })
                       </span>
                     ) : null}
                   </span>
-                  <span className="label-mono shrink-0 text-muted-foreground transition-colors duration-500 group-hover:text-foreground">
+                  <span className="ui-label shrink-0 text-muted-foreground transition-colors duration-500 group-hover:text-foreground">
                     Read
                   </span>
                 </button>
@@ -194,22 +211,25 @@ export function TheMind({ onOpenWork }: { onOpenWork: (index: number) => void })
         <Reveal className="mt-20 md:mt-32">
           <aside
             aria-label="Published work on Selar"
-            className="border border-border bg-card px-6 py-10 md:px-14 md:py-16"
+            className="rounded-sm border border-border bg-card/85 px-6 py-10 md:px-14 md:py-16"
           >
-            <p className="label-mono text-bronze">Published on Selar</p>
-            <h3 className="mt-6 max-w-2xl text-[clamp(1.625rem,6.5vw,3rem)] leading-[1.02] font-medium tracking-[-0.03em] text-balance uppercase">
-              A work that found its way into the world
+            <p className="font-display text-xl text-bronze italic md:text-2xl">
+              Published on Selar
+            </p>
+            <h3 className="mt-4 max-w-2xl font-display text-[clamp(2rem,7vw,3.5rem)] leading-[1.05] text-balance">
+              Your words out in the world
             </h3>
-            <p className="mt-6 max-w-xl font-display text-[clamp(1.375rem,4.4vw,1.875rem)] leading-[1.3] text-foreground/85 italic">
-              “Some words remain on a page. Others take a step further and find their readers.”
+            <p className="mt-5 max-w-xl text-[1.0625rem] leading-[1.75] text-foreground/80 md:text-[1.125rem]">
+              Seeing your writing take that step beyond the page and reach readers of its own makes
+              me so proud of you.
             </p>
             <a
               href={SELAR_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="label-mono focus-ring mt-10 inline-flex min-h-13 items-center gap-3 border border-foreground/35 px-6 py-4 text-foreground transition-colors duration-500 hover:bg-foreground hover:text-background"
+              className="ui-label focus-ring mt-9 inline-flex min-h-13 items-center gap-3 rounded-full border border-bronze/60 bg-bronze/10 px-7 py-4 text-foreground transition-colors duration-500 hover:bg-foreground hover:text-background"
             >
-              Explore the publication
+              View your published work
               <ArrowUpRight className="size-4" aria-hidden="true" />
               <span className="sr-only">(opens in a new tab)</span>
             </a>
@@ -223,53 +243,58 @@ export function TheMind({ onOpenWork }: { onOpenWork: (index: number) => void })
 /** Chapter five: the voice, and nine months of becoming. */
 export function TheVoice() {
   return (
-    <Chapter id="the-voice" label="Chapter 05 — The Voice & The Becoming" className="bg-void">
-      <ChapterHeading
-        number="05"
-        label="The Voice & The Becoming"
-        title="The Voice Behind the Ideas"
-      >
-        “Some people communicate through what they write. Others make their ideas come alive
-        when they speak.”
-      </ChapterHeading>
+    <Chapter id="the-voice" label="Your Voice & Growth" className="bg-void pt-0 md:pt-0">
+      <div className="relative w-full">
+        <PhotoFrame
+          photo={photos.microphonePurple}
+          position="center 18%"
+          parallax
+          frameClassName="h-[86svh] min-h-[500px] max-h-[940px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-void via-void/70 to-transparent"
+        />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto max-w-5xl px-6 pb-10 md:px-10 md:pb-16">
+          <Reveal>
+            <h2 className="font-display text-[clamp(2.5rem,9vw,5.25rem)] leading-[0.98] text-foreground">
+              When You Speak
+            </h2>
+            <p className="mt-4 max-w-2xl text-[1.0625rem] leading-[1.7] text-foreground/85 md:text-[1.1875rem]">
+              You do not only write with conviction, you bring your ideas to life every time you
+              pick up a microphone and hold a room.
+            </p>
+          </Reveal>
+        </div>
+      </div>
 
-      <div className="mx-auto mt-16 max-w-6xl md:mt-28 md:px-10">
-        <Reveal>
-          <PhotoFrame
-            photo={photos.microphonePurple}
-            ratio="4 / 5"
-            position="center 20%"
-            parallax
-            className="md:mx-auto md:max-w-3xl"
-          />
-        </Reveal>
-
-        <div className="mt-10 grid grid-cols-12 items-start gap-4 px-6 md:mt-20 md:gap-10 md:px-0">
-          <Reveal className="col-span-6 mt-16 md:col-span-4 md:col-start-2 md:mt-32">
+      <div className="mx-auto mt-16 max-w-6xl px-6 md:mt-28 md:px-10">
+        <div className="grid grid-cols-12 items-start gap-5 md:gap-12">
+          <Reveal className="col-span-12 md:col-span-5 md:mt-24">
             <PhotoFrame photo={photos.microphoneTable} />
           </Reveal>
-          <Reveal className="col-span-6 md:col-span-5 md:col-start-7" delay={0.15}>
-            <PhotoFrame photo={photos.stateMeeting} caption="At the state meeting" />
+          <Reveal className="col-span-12 md:col-span-6 md:col-start-7" delay={0.15}>
+            <PhotoFrame photo={photos.stateMeeting} caption="Speaking at the state meeting" />
           </Reveal>
         </div>
       </div>
 
       <div className="mx-auto mt-28 max-w-5xl px-6 md:mt-44 md:px-10">
         <Reveal>
-          <p className="label-mono text-bronze">April — December 2026</p>
-          <h3 className="mt-6 text-[clamp(2rem,8vw,4.5rem)] leading-[0.98] font-medium tracking-[-0.03em] text-balance uppercase">
-            Nine months of becoming
+          <p className="font-display text-2xl text-bronze italic">April to December 2026</p>
+          <h3 className="mt-4 font-display text-[clamp(2.25rem,8vw,4.5rem)] leading-[1.02] text-balance">
+            Nine Months of Becoming
           </h3>
-          <p className="mt-8 max-w-2xl font-display text-[clamp(1.5rem,4.6vw,2.25rem)] leading-[1.25] text-foreground/90 italic">
-            “A season of growth. Nine months of learning, exploration, discipline and developing
-            the craft.”
+          <p className="mt-6 max-w-2xl text-[1.0625rem] leading-[1.75] text-foreground/85 md:text-[1.1875rem]">
+            Nine months of showing up, learning, stretching yourself, and patiently building your
+            craft, and watching you see it through from start to finish made me beam with pride.
           </p>
         </Reveal>
         <Reveal className="mt-12 md:mt-20">
-          <div className="border border-border bg-card p-3 md:p-8">
+          <div className="rounded-sm border border-border bg-card/85 p-3 md:p-8">
             <PhotoFrame
               photo={photos.certificate}
-              caption="Product Design fellowship — certificate of completion"
+              caption="Product Design fellowship, certificate of completion"
             />
           </div>
         </Reveal>
@@ -281,16 +306,14 @@ export function TheVoice() {
 /** Chapter six: the letter, revealed as one composition. */
 export function TheWords() {
   return (
-    <Chapter id="the-words" label="Chapter 06 — The Words Left Unsaid">
-      <ChapterHeading
-        number="06"
-        label="A letter from Asma Abisade"
-        title="The Words Left Unsaid"
-      />
+    <Chapter id="the-words" label="A Letter for You" className="warm-glow">
+      <ChapterHeading title="A Letter for You" align="center">
+        <span className="font-display text-2xl text-bronze italic">From Asma Abisade</span>
+      </ChapterHeading>
 
       <Reveal className="mx-auto mt-16 max-w-[40rem] px-6 md:mt-24" y={36}>
         <article className="border-t border-bronze/60 pt-12 md:pt-16">
-          <p className="label-mono text-bronze">{letter.salutation}</p>
+          <p className="font-display text-2xl tracking-wide text-bronze">{letter.salutation}</p>
           <div className="mt-10 space-y-7 text-[1.0625rem] leading-[1.85] text-foreground md:text-[1.1875rem]">
             {letter.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
@@ -313,57 +336,64 @@ export function StillBecoming({ onRevisit }: { onRevisit: () => void }) {
   return (
     <Chapter
       id="still-becoming"
-      label="Chapter 07 — Still Becoming"
+      label="Happy Birthday"
       className="bg-void pb-20 md:pb-28"
     >
       <div className="mx-auto max-w-5xl px-6 md:px-10">
-        <Reveal>
-          <p className="label-mono text-bronze">
-            Chapter 07 <span aria-hidden="true">—</span> Still Becoming
-          </p>
-        </Reveal>
-        <div className="mt-10 space-y-8 font-display text-[clamp(1.875rem,7.5vw,3.75rem)] leading-[1.12] text-balance md:space-y-12">
+        <div className="space-y-8 font-display text-[clamp(1.875rem,6.5vw,3.25rem)] leading-[1.2] text-balance md:space-y-10">
           <Reveal>
-            <p>“Every story has another chapter.”</p>
+            <p>
+              Every part of your story so far has only been the beginning, and I cannot wait to
+              watch everything that unfolds for you next.
+            </p>
           </Reveal>
-          <Reveal>
-            <p>“And yours is still being written.”</p>
-          </Reveal>
-          <Reveal>
-            <p className="text-foreground/80 italic">
-              “To the man who keeps becoming. May your story continue to surprise you.”
+          <Reveal delay={0.12}>
+            <p className="text-bronze italic">
+              To my brother who never stops growing, may this new year bring you peace, ease, and
+              beautiful moments that surprise even you.
             </p>
           </Reveal>
         </div>
       </div>
 
-      <div className="mx-auto mt-24 grid max-w-6xl items-end gap-y-12 md:mt-40 md:grid-cols-12 md:gap-x-12 md:px-10">
-        <Reveal className="px-6 md:col-span-5 md:px-0">
-          <PhotoFrame photo={photos.studioPortraitClose} parallax />
-        </Reveal>
-        <Reveal className="px-6 md:col-span-7 md:px-0" delay={0.15}>
-          <p className="label-mono text-bronze">02 January</p>
-          <h2 className="mt-6 text-[clamp(2.4rem,11.5vw,6rem)] leading-[0.94] font-medium tracking-[-0.045em]">
-            <span className="block font-display text-[0.62em] tracking-normal italic">
-              Happy Birthday
-            </span>
-            <span className="mt-4 block">{FULL_NAME}</span>
-          </h2>
-          <span aria-hidden="true" className="mt-9 block h-px w-24 bg-bronze" />
-          <p className="label-mono mt-6 text-muted-foreground">From Asma Abisade</p>
-          <button
-            type="button"
-            onClick={onRevisit}
-            className="label-mono focus-ring mt-14 inline-flex min-h-13 items-center gap-4 border border-foreground/35 px-7 py-4 text-foreground transition-colors duration-500 hover:bg-foreground hover:text-background"
-          >
-            <span aria-hidden="true">↑</span>
-            Revisit the journey
-          </button>
-        </Reveal>
+      <div className="relative mt-20 w-full md:mt-32">
+        <PhotoFrame
+          photo={photos.studioPortraitClose}
+          position="center 22%"
+          parallax
+          frameClassName="h-[88svh] min-h-[560px] max-h-[960px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-void via-void/65 to-transparent"
+        />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto max-w-5xl px-6 pb-12 md:px-10 md:pb-16">
+          <Reveal>
+            <p className="font-display text-2xl text-bronze italic">2 January</p>
+            <h2 className="mt-4 text-[clamp(2.25rem,10vw,5.5rem)] leading-[0.95] font-medium tracking-[-0.04em]">
+              <span className="block font-display text-[0.65em] font-normal tracking-normal italic">
+                Happy Birthday
+              </span>
+              <span className="mt-3 block">{FULL_NAME}</span>
+            </h2>
+            <span aria-hidden="true" className="mt-8 block h-px w-24 bg-bronze" />
+            <p className="mt-5 font-display text-2xl text-foreground/85 italic">
+              With all my love, Asma Abisade
+            </p>
+            <button
+              type="button"
+              onClick={onRevisit}
+              className="ui-label focus-ring pointer-events-auto mt-10 inline-flex min-h-13 items-center gap-3 rounded-full border border-bronze/60 bg-void/70 px-7 py-4 text-foreground backdrop-blur-sm transition-colors duration-500 hover:bg-foreground hover:text-background"
+            >
+              <span aria-hidden="true">↑</span>
+              Start from the beginning
+            </button>
+          </Reveal>
+        </div>
       </div>
 
-      <p className="label-mono mt-24 px-6 text-center text-muted-foreground md:mt-32">
-        A Life in Motion <span aria-hidden="true">·</span> A story still being written
+      <p className="mt-16 px-6 text-center font-display text-xl text-muted-foreground italic md:mt-20">
+        Made with love for you, always
       </p>
     </Chapter>
   );

@@ -10,6 +10,7 @@ import { useOpenPhoto } from "./GalleryContext";
 export function PhotoFrame({
   photo,
   className,
+  frameClassName,
   caption,
   ratio,
   position = "center",
@@ -17,6 +18,7 @@ export function PhotoFrame({
 }: {
   photo: Photo;
   className?: string;
+  frameClassName?: string;
   caption?: string;
   /** Crop to this aspect ratio, e.g. "4 / 5". Defaults to the photograph's own shape. */
   ratio?: string;
@@ -37,8 +39,11 @@ export function PhotoFrame({
         type="button"
         onClick={() => openPhoto(photo.id)}
         aria-label={`View photograph full screen: ${photo.alt}`}
-        className="group focus-ring relative block w-full cursor-zoom-in overflow-hidden bg-card"
-        style={{ aspectRatio: ratio ?? `${photo.width} / ${photo.height}` }}
+        className={cn(
+          "group focus-ring relative block w-full cursor-zoom-in overflow-hidden bg-card",
+          frameClassName,
+        )}
+        style={frameClassName ? undefined : { aspectRatio: ratio ?? `${photo.width} / ${photo.height}` }}
       >
         <motion.img
           src={photo.src}
@@ -53,7 +58,9 @@ export function PhotoFrame({
         />
       </button>
       {caption ? (
-        <figcaption className="label-mono mt-4 text-muted-foreground">{caption}</figcaption>
+        <figcaption className="mt-4 font-display text-lg leading-snug text-foreground/75 italic md:text-xl">
+          {caption}
+        </figcaption>
       ) : null}
     </figure>
   );

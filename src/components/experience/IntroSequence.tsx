@@ -4,9 +4,8 @@ import { useEffect, useState } from "react";
 import { FULL_NAME } from "@/content/chapters";
 
 const PRELUDE = [
-  "Some lives are written.",
-  "Some leave a mark.",
-  "And some deserve to be remembered in both ways.",
+  "I wanted to put together something quiet and real for you, a place you can come back to whenever you need to remember how loved you are.",
+  "For the person you already are, and every beautiful thing you are still growing into.",
 ];
 const NAME_PARTS = FULL_NAME.split(" ");
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -17,14 +16,14 @@ export function IntroSequence({ onEnter }: { onEnter: () => void }) {
 
   useEffect(() => {
     if (phase !== "prelude") return;
-    const timer = window.setTimeout(() => setPhase("name"), 7200);
+    const timer = window.setTimeout(() => setPhase("name"), 6800);
     return () => window.clearTimeout(timer);
   }, [phase]);
 
   return (
     <motion.section
       id="the-invitation"
-      aria-label="Chapter 01 — The Invitation"
+      aria-label="Opening"
       className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-void px-6"
       exit={{ opacity: 0, scale: 1.04 }}
       transition={{ duration: 1.2, ease: EASE }}
@@ -45,10 +44,10 @@ export function IntroSequence({ onEnter }: { onEnter: () => void }) {
             {PRELUDE.map((line, i) => (
               <motion.p
                 key={line}
-                className="mb-6 font-display text-[clamp(1.75rem,6.5vw,3rem)] leading-[1.15] text-balance text-foreground last:mb-0"
+                className="mb-7 font-display text-[clamp(1.625rem,5.5vw,2.625rem)] leading-[1.28] text-balance text-foreground/95 last:mb-0"
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1.5, delay: 0.5 + i * 1.7, ease: EASE }}
+                transition={{ duration: 1.5, delay: 0.4 + i * 2.1, ease: EASE }}
               >
                 {line}
               </motion.p>
@@ -56,12 +55,12 @@ export function IntroSequence({ onEnter }: { onEnter: () => void }) {
             <motion.button
               type="button"
               onClick={() => setPhase("name")}
-              className="label-mono focus-ring mt-14 text-muted-foreground transition-colors hover:text-foreground"
+              className="ui-label focus-ring mt-12 text-muted-foreground transition-colors hover:text-foreground"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: 1.2 }}
             >
-              Skip opening
+              Continue
             </motion.button>
           </motion.div>
         ) : (
@@ -73,17 +72,17 @@ export function IntroSequence({ onEnter }: { onEnter: () => void }) {
             transition={{ duration: 0.6 }}
           >
             <motion.p
-              className="label-mono text-bronze"
+              className="font-display text-2xl text-bronze italic md:text-3xl"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1.2, delay: 0.2 }}
             >
-              A personal experience for
+              Made with love for
             </motion.p>
 
             <h1
               aria-label={FULL_NAME}
-              className="mt-7 text-[clamp(2.4rem,11.5vw,7.5rem)] leading-[0.94] font-medium tracking-[-0.045em]"
+              className="mt-6 text-[clamp(2.4rem,11.5vw,7.5rem)] leading-[0.94] font-medium tracking-[-0.045em]"
             >
               {NAME_PARTS.map((part, i) => (
                 <span key={part} aria-hidden="true" className="block overflow-hidden pb-[0.06em]">
@@ -119,12 +118,12 @@ export function IntroSequence({ onEnter }: { onEnter: () => void }) {
             <motion.button
               type="button"
               onClick={onEnter}
-              className="label-mono focus-ring mt-12 inline-flex min-h-13 items-center gap-4 border border-foreground/35 px-7 py-4 text-foreground transition-colors duration-500 hover:bg-foreground hover:text-background"
+              className="ui-label focus-ring mt-12 inline-flex min-h-13 items-center gap-3 rounded-full border border-bronze/60 bg-bronze/10 px-8 py-4 text-foreground transition-all duration-500 hover:bg-foreground hover:text-background"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1.2, delay: 4.1 }}
             >
-              Enter the experience
+              Open your gift
               <span aria-hidden="true">→</span>
             </motion.button>
           </motion.div>

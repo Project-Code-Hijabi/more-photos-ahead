@@ -18,9 +18,9 @@ import { WritingReader } from "@/components/experience/WritingReader";
 import { chapters, type ChapterId } from "@/content/chapters";
 import { gallery } from "@/content/media";
 
-const TITLE = "Ayanda Muhammadul Awwal Ayinla — A Life in Motion";
+const TITLE = "Ayanda Muhammadul Awwal Ayinla, A Life in Motion";
 const DESCRIPTION =
-  "A cinematic birthday experience for Ayanda Muhammadul Awwal Ayinla, created by Asma Abisade.";
+  "A birthday keepsake for Ayanda Muhammadul Awwal Ayinla, made with love by Asma Abisade.";
 
 export const Route = createFileRoute("/")({
   head: () => ({

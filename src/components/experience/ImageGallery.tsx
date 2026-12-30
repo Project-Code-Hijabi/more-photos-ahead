@@ -50,8 +50,8 @@ export function ImageGallery({
         >
           <Dialog.Title className="sr-only">Photograph viewer</Dialog.Title>
           <div className="flex items-center justify-between px-4 py-4 md:px-8">
-            <p className="label-mono text-muted-foreground" aria-live="polite">
-              {open ? `${pad(index + 1)} / ${pad(total)}` : ""}
+            <p className="ui-label text-muted-foreground" aria-live="polite">
+              {open ? `${pad(index + 1)} of ${pad(total)}` : ""}
             </p>
             <Dialog.Close className={controlClass} aria-label="Close photograph viewer">
               <X className="size-5" aria-hidden="true" />
