@@ -103,7 +103,7 @@ export function ImageGallery({
               <ChevronLeft className="size-5" aria-hidden="true" />
             </button>
             <p className="min-w-0 flex-1 text-center text-sm leading-relaxed text-muted-foreground">
-              {current?.alt}
+              {current?.caption}
             </p>
             <button
               type="button"

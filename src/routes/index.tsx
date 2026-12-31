@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AnimatePresence, MotionConfig } from "motion/react";
 import { useCallback, useEffect, useState } from "react";
 
+import music from "@/assets/recipient/music/awwals-keepsake.mp3.asset.json";
+import { BackgroundMusic } from "@/components/experience/BackgroundMusic";
 import { ChapterNavigation } from "@/components/experience/ChapterNavigation";
 import {
   StillBecoming,
@@ -18,9 +20,9 @@ import { WritingReader } from "@/components/experience/WritingReader";
 import { chapters, type ChapterId } from "@/content/chapters";
 import { gallery } from "@/content/media";
 
-const TITLE = "Ayanda Muhammadul Awwal Ayinla, A Life in Motion";
+const TITLE = "Awwal, A Life in Motion";
 const DESCRIPTION =
-  "A birthday keepsake for Ayanda Muhammadul Awwal Ayinla, made with love by Asma Abisade.";
+  "A birthday keepsake for Awwal, made with love by Asma Abisade.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -105,6 +107,7 @@ function Index() {
         </AnimatePresence>
 
         {entered ? <ChapterNavigation activeId={activeId} onSelect={selectChapter} /> : null}
+        {entered ? <BackgroundMusic src={music.url} /> : null}
 
         <main inert={!entered} aria-hidden={entered ? undefined : true}>
           <ThePerson />

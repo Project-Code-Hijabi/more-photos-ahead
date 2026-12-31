@@ -10,5 +10,5 @@ export const chapters = [
 
 export type ChapterId = (typeof chapters)[number]["id"];
 
-export const FULL_NAME = "AYANDA MUHAMMADUL AWWAL AYINLA";
+export const FULL_NAME = "Awwal";
 export const SELAR_URL = "https://selar.com/ri3b02";

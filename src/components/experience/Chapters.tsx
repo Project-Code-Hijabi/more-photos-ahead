@@ -274,7 +274,7 @@ export function TheVoice() {
             <PhotoFrame photo={photos.microphoneTable} />
           </Reveal>
           <Reveal className="col-span-12 md:col-span-6 md:col-start-7" delay={0.15}>
-            <PhotoFrame photo={photos.stateMeeting} caption="Speaking at the state meeting" />
+            <PhotoFrame photo={photos.stateMeeting} />
           </Reveal>
         </div>
       </div>

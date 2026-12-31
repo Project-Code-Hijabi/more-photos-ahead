@@ -1,6 +1,6 @@
 // The personal letter, verbatim as supplied.
 export const letter = {
-  "salutation": "DEAR AYANDA,",
+  "salutation": "DEAR AWWAL,",
   "paragraphs": [
     "I don’t think I say this enough, but I want you to know how much I love and appreciate you.",
     "You have always been someone who cares, someone whose intelligence, kindness and personality make him genuinely exceptional. I have always been proud of you, and watching you put your mind into the things you do has only given me more reasons to be.",
@@ -12,7 +12,7 @@ export const letter = {
     "I will always be that big sister for you, perhaps in ways you never imagined.",
     "As you step into another year, I pray that Allah blesses your efforts, grants you ease in difficult moments, expands your opportunities, protects your heart and gives you the ability to accomplish the things you dream of.",
     "Never stop becoming.",
-    "I love you so much, Ayanda.",
+    "I love you so much, Awwal.",
     "Happy Birthday."
   ],
   "signOff": "With love,",

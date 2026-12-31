@@ -22,6 +22,7 @@ export type Photo = {
   id: string;
   src: string;
   alt: string;
+  caption?: string;
   width: number;
   height: number;
 };
@@ -49,77 +50,77 @@ export const photos = {
     studioPortrait.url,
     512,
     768,
-    "Studio portrait of Ayanda Muhammadul Awwal Ayinla in a striped kaftan and embroidered cap",
+    "Studio portrait of Awwal in a striped kaftan and embroidered cap",
   ),
-  gownMonochrome: photo(
+  gownMonochrome: { ...photo(
     "gown-monochrome",
     gownMonochrome.url,
     615,
     615,
-    "Black and white photograph of Ayanda Muhammadul Awwal Ayinla standing outdoors in a gown",
-  ),
+    "Awwal in his matriculation gown",
+  ), caption: "Your matriculation" },
   purplePortrait: photo(
     "purple-portrait",
     purplePortrait.url,
     720,
     1080,
-    "Close portrait of Ayanda Muhammadul Awwal Ayinla in a purple kaftan, looking into the camera",
+    "Close portrait of Awwal in a purple kaftan, looking into the camera",
   ),
   togetherEvening: photo(
     "together-evening",
     togetherEvening.url,
     1280,
     914,
-    "Asma Abisade and Ayanda Muhammadul Awwal Ayinla standing together in the evening, both smiling",
+    "Asma Abisade and Awwal standing together in the evening, both smiling",
   ),
   togetherCelebration: photo(
     "together-celebration",
     togetherCelebration.url,
     832,
     1280,
-    "Ayanda Muhammadul Awwal Ayinla and Asma Abisade standing side by side in front of a welcome backdrop",
+    "Awwal and Asma Abisade standing side by side in front of a welcome backdrop",
   ),
   seatedAlone: photo(
     "seated-alone",
     seatedAlone.url,
     768,
     512,
-    "Ayanda Muhammadul Awwal Ayinla sitting alone among rows of red seats",
+    "Awwal sitting alone among rows of red seats",
   ),
   seatedAloneWide: photo(
     "seated-alone-wide",
     seatedAloneWide.url,
     768,
     512,
-    "Ayanda Muhammadul Awwal Ayinla seated in an empty hall of red seats, looking at the camera",
+    "Awwal seated in an empty hall of red seats, looking at the camera",
   ),
   inTheAudience: photo(
     "in-the-audience",
     inTheAudience.url,
     716,
     1080,
-    "Ayanda Muhammadul Awwal Ayinla seated among an audience in a blue kaftan",
+    "Awwal seated among an audience in a blue kaftan",
   ),
   microphonePurple: photo(
     "microphone-purple",
     microphonePurple.url,
     720,
     1080,
-    "Ayanda Muhammadul Awwal Ayinla speaking into a microphone",
+    "Awwal speaking into a microphone",
   ),
   microphoneTable: photo(
     "microphone-table",
     microphoneTable.url,
     680,
     1024,
-    "Ayanda Muhammadul Awwal Ayinla seated at a table, speaking into a microphone and gesturing",
+    "Awwal seated at a table, speaking into a microphone and gesturing",
   ),
   stateMeeting: photo(
     "state-meeting",
     stateMeeting.url,
     719,
     1080,
-    "Ayanda Muhammadul Awwal Ayinla in an orange kaftan at the state meeting",
+    "Awwal in an orange kaftan at the state meeting",
   ),
   certificate: photo(
     "fellowship-certificate",
@@ -133,7 +134,7 @@ export const photos = {
     studioPortraitClose.url,
     512,
     768,
-    "Close studio portrait of Ayanda Muhammadul Awwal Ayinla",
+    "Close studio portrait of Awwal",
   ),
 } satisfies Record<string, Photo>;
 
@@ -159,7 +160,7 @@ export const videos = {
     id: "together-indoors",
     src: togetherIndoors.url,
     poster: togetherIndoorsPoster.url,
-    title: "Asma and Ayanda together, indoors",
+    title: "Asma and Awwal together, indoors",
     width: 576,
     height: 1024,
   },
@@ -167,7 +168,7 @@ export const videos = {
     id: "together-outdoors",
     src: togetherOutdoors.url,
     poster: togetherOutdoorsPoster.url,
-    title: "Asma and Ayanda together, outdoors",
+    title: "Asma and Awwal together, outdoors",
     width: 528,
     height: 944,
   },
