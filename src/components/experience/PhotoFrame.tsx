@@ -1,5 +1,5 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import type { Photo } from "@/content/media";
 import { cn } from "@/lib/utils";
@@ -27,6 +27,9 @@ export function PhotoFrame({
 }) {
   const openPhoto = useOpenPhoto();
   const ref = useRef<HTMLButtonElement>(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => setMounted(true), []);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["-5%", "5%"]);
@@ -53,7 +56,7 @@ export function PhotoFrame({
           loading="lazy"
           decoding="async"
           draggable={false}
-          style={moving ? { y, scale: 1.12, objectPosition: position } : { objectPosition: position }}
+          style={moving && mounted ? { y, scale: 1.12, objectPosition: position } : { objectPosition: position }}
           className="h-full w-full object-cover transition-[filter] duration-700 group-hover:brightness-110"
         />
       </button>

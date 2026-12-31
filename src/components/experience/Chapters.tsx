@@ -294,7 +294,7 @@ export function TheVoice() {
           <div className="rounded-sm border border-border bg-card/85 p-3 md:p-8">
             <PhotoFrame
               photo={photos.certificate}
-              caption="Product Design fellowship, certificate of completion"
+              caption={photos.certificate.caption}
             />
           </div>
         </Reveal>
