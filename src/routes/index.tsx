@@ -107,7 +107,7 @@ function Index() {
         </AnimatePresence>
 
         {entered ? <ChapterNavigation activeId={activeId} onSelect={selectChapter} /> : null}
-        {entered ? <BackgroundMusic src={music.url} /> : null}
+        {entered ? <BackgroundMusic src={music} /> : null}
 
         <main inert={!entered} aria-hidden={entered ? undefined : true}>
           <ThePerson />
