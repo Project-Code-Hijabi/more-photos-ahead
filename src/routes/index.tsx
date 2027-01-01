@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AnimatePresence, MotionConfig } from "motion/react";
 import { useCallback, useEffect, useState } from "react";
 
-import music from "@/assets/recipient/music/awwals-keepsake.mp3.asset.json";
+import music from "@/assets/recipient/music/awwals-keepsake.mp3";
 import { BackgroundMusic } from "@/components/experience/BackgroundMusic";
 import { ChapterNavigation } from "@/components/experience/ChapterNavigation";
 import {
