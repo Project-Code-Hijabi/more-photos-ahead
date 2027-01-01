@@ -56,7 +56,7 @@ const photo = (
 export const photos = {
   studioPortrait: photo(
     "studio-portrait",
-    studioPortrait.url,
+    studioPortrait,
     512,
     768,
     "Studio portrait of Awwal in a striped kaftan and embroidered cap",
@@ -64,7 +64,7 @@ export const photos = {
   ),
   gownMonochrome: photo(
     "gown-monochrome",
-    gownMonochrome.url,
+    gownMonochrome,
     615,
     615,
     "Awwal in his matriculation gown",
@@ -72,7 +72,7 @@ export const photos = {
   ),
   purplePortrait: photo(
     "purple-portrait",
-    purplePortrait.url,
+    purplePortrait,
     720,
     1080,
     "Close portrait of Awwal in a purple kaftan, looking into the camera",
@@ -80,7 +80,7 @@ export const photos = {
   ),
   togetherEvening: photo(
     "together-evening",
-    togetherEvening.url,
+    togetherEvening,
     1280,
     914,
     "Asma Abisade and Awwal standing together in the evening, both smiling",
@@ -88,7 +88,7 @@ export const photos = {
   ),
   togetherCelebration: photo(
     "together-celebration",
-    togetherCelebration.url,
+    togetherCelebration,
     832,
     1280,
     "Awwal and Asma Abisade standing side by side in front of a welcome backdrop",
@@ -96,7 +96,7 @@ export const photos = {
   ),
   seatedAlone: photo(
     "seated-alone",
-    seatedAlone.url,
+    seatedAlone,
     768,
     512,
     "Awwal sitting alone among rows of red seats",
@@ -104,7 +104,7 @@ export const photos = {
   ),
   seatedAloneWide: photo(
     "seated-alone-wide",
-    seatedAloneWide.url,
+    seatedAloneWide,
     768,
     512,
     "Awwal seated in an empty hall of red seats, looking at the camera",
@@ -112,7 +112,7 @@ export const photos = {
   ),
   inTheAudience: photo(
     "in-the-audience",
-    inTheAudience.url,
+    inTheAudience,
     716,
     1080,
     "Awwal seated among an audience in a blue kaftan",
@@ -120,7 +120,7 @@ export const photos = {
   ),
   microphonePurple: photo(
     "microphone-purple",
-    microphonePurple.url,
+    microphonePurple,
     720,
     1080,
     "Awwal speaking into a microphone",
@@ -128,7 +128,7 @@ export const photos = {
   ),
   microphoneTable: photo(
     "microphone-table",
-    microphoneTable.url,
+    microphoneTable,
     680,
     1024,
     "Awwal seated at a table, speaking into a microphone and gesturing",
@@ -136,7 +136,7 @@ export const photos = {
   ),
   stateMeeting: photo(
     "state-meeting",
-    stateMeeting.url,
+    stateMeeting,
     719,
     1080,
     "Awwal in an orange kaftan at the state meeting",
@@ -144,7 +144,7 @@ export const photos = {
   ),
   certificate: photo(
     "fellowship-certificate",
-    certificate.url,
+    certificate,
     880,
     623,
     "Certificate of completion for a nine-month Product Design fellowship, April to December 2026",
@@ -152,7 +152,7 @@ export const photos = {
   ),
   studioPortraitClose: photo(
     "studio-portrait-close",
-    studioPortraitClose.url,
+    studioPortraitClose,
     512,
     768,
     "Close studio portrait of Awwal",
@@ -180,24 +180,24 @@ export const gallery: Photo[] = [
 export const videos = {
   togetherIndoors: {
     id: "together-indoors",
-    src: togetherIndoors.url,
-    poster: togetherIndoorsPoster.url,
+    src: togetherIndoors,
+    poster: togetherIndoorsPoster,
     title: "Asma and Awwal together, indoors",
     width: 576,
     height: 1024,
   },
   togetherOutdoors: {
     id: "together-outdoors",
-    src: togetherOutdoors.url,
-    poster: togetherOutdoorsPoster.url,
+    src: togetherOutdoors,
+    poster: togetherOutdoorsPoster,
     title: "Asma and Awwal together, outdoors",
     width: 528,
     height: 944,
   },
   candidEvent: {
     id: "candid-event",
-    src: candidEvent.url,
-    poster: candidEventPoster.url,
+    src: candidEvent,
+    poster: candidEventPoster,
     title: "A candid moment at an event",
     width: 576,
     height: 1024,
