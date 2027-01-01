@@ -18,7 +18,7 @@ import togetherIndoorsPoster from "@/assets/recipient/videos/together-indoors-po
 import togetherIndoors from "@/assets/recipient/videos/together-indoors.mp4";
 import togetherOutdoorsPoster from "@/assets/recipient/videos/together-outdoors-poster.jpg";
 import togetherOutdoors from "@/assets/recipient/videos/together-outdoors.mp4";
-import keepsakeMusic from "@/assets/recipient/music/awwal-keepsake.mp3";
+import keepsakeMusic from "@/assets/recipient/music/awwals-keepsake.mp3";
 
 export const backgroundMusic = keepsakeMusic;
 
