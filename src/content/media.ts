@@ -1,3 +1,4 @@
+
 import certificate from "@/assets/recipient/achievements/fellowship-certificate.jpg";
 import inTheAudience from "@/assets/recipient/memories/in-the-audience.jpg";
 import seatedAloneWide from "@/assets/recipient/memories/seated-alone-wide.jpg";
@@ -17,6 +18,9 @@ import togetherIndoorsPoster from "@/assets/recipient/videos/together-indoors-po
 import togetherIndoors from "@/assets/recipient/videos/together-indoors.mp4";
 import togetherOutdoorsPoster from "@/assets/recipient/videos/together-outdoors-poster.jpg";
 import togetherOutdoors from "@/assets/recipient/videos/together-outdoors.mp4";
+import keepsakeMusic from "@/assets/recipient/music/awwal-keepsake.mp3";
+
+export const backgroundMusic = keepsakeMusic;
 
 export type Photo = {
   id: string;
@@ -160,7 +164,6 @@ export const photos = {
   ),
 } satisfies Record<string, Photo>;
 
-/** Order the full-screen viewer moves through: the order the photographs appear in the journey. */
 export const gallery: Photo[] = [
   photos.studioPortrait,
   photos.gownMonochrome,
